@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Эффективность</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Эффективность (объём продаж / показатель)</h2>
+    <form th:action="@{/reports/efficiency}" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="metric" class="form-label">Показатель</label>
+                <select class="form-select" id="metric" name="metric">
+                    <option value="size">Площадь</option>
+                    <option value="halls">Число залов</option>
+                    <option value="counters">Число прилавков</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="typeId" class="form-label">Тип точки</label>
+                <select class="form-select" id="typeId" name="typeId">
+                    <option value="">-- Все типы --</option>
+                    <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary">Рассчитать</button>
+            </div>
+        </div>
+    </form>
+    <hr>
+    <div th:if="${result != null}">
+        <h4>Результат:</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr><th>Торговая точка</th><th>Эффективность</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${result}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+                </tr>
+                <tr th:if="${result.isEmpty()}">
+                    <td colspan="2" class="text-center">Нет данных</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

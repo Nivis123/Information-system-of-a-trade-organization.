@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head"></head>
+<body>
+<div th:fragment="content">
+    <h2>Пользователи</h2>
+    <a th:href="@{/admin/users/edit/0}" class="btn btn-primary">Новый пользователь</a>
+    <table class="table">
+        <tr><th>ID</th><th>Логин</th><th>Роли</th><th>Действия</th></tr>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.username}">admin</td>
+            <td><span th:each="r : ${u.roles}" th:text="${r.name}+' '"></span></td>
+            <td>
+                <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn btn-warning">Изменить</a>
+                <a th:href="@{/admin/users/delete/{id}(id=${u.id})}" class="btn btn-danger">Удалить</a>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

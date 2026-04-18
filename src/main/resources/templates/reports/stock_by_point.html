@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Остатки на торговой точке</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Остатки товаров в торговой точке</h2>
+    <form th:action="@{/reports/stock-by-point}" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="pointId" class="form-label">Торговая точка</label>
+                <select class="form-select" id="pointId" name="pointId">
+                    <option value="">-- Выберите точку --</option>
+                    <option th:each="p : ${points}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Показать</button>
+            </div>
+        </div>
+    </form>
+    <hr>
+    <div th:if="${result != null}">
+        <h4>Результат:</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr><th>Товар</th><th>Остаток</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${result}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+                </tr>
+                <tr th:if="${result.isEmpty()}">
+                    <td colspan="2" class="text-center">Нет данных</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

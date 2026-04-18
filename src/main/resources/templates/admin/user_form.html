@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head"></head>
+<body>
+<div th:fragment="content">
+    <h2>Пользователь</h2>
+    <form th:action="@{/admin/users/save}" th:object="${user}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div>Логин: <input th:field="*{username}"/></div>
+        <div>Пароль: <input type="password" th:field="*{password}"/></div>
+        <div>Активен: <input type="checkbox" th:field="*{enabled}"/></div>
+        <div>Роли:
+            <select th:field="*{roles}" multiple size="5">
+                <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.name}"></option>
+            </select>
+        </div>
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+</body>
+</html>

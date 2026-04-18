@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head"></head>
+<body>
+<div th:fragment="content">
+    <h2>Управление ролями</h2>
+    <p>Роли настраиваются через суперадмина. Список ролей:</p>
+    <ul>
+        <li>ROLE_ADMIN</li>
+        <li>ROLE_MANAGER</li>
+        <li>ROLE_SELLER</li>
+        <li>ROLE_VIEWER</li>
+    </ul>
+    <p>Для добавления/удаления ролей используйте прямое редактирование БД или расширьте функционал.</p>
+</div>
+</body>
+</html>

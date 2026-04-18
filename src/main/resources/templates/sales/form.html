@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Новая продажа</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Новая продажа</h2>
+    <form th:action="@{/sales/save}" th:object="${sale}" method="post">
+        <div class="mb-3">
+            <label for="saleDate" class="form-label">Дата продажи *</label>
+            <input type="date" class="form-control" id="saleDate" th:field="*{saleDate}" required>
+        </div>
+        <div class="mb-3">
+            <label for="tradePoint" class="form-label">Торговая точка *</label>
+            <select class="form-select" id="tradePoint" th:field="*{tradePoint.id}" required>
+                <option value="">-- Выберите точку --</option>
+                <option th:each="point : ${points}" th:value="${point.id}" th:text="${point.name}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="employee" class="form-label">Продавец *</label>
+            <select class="form-select" id="employee" th:field="*{employee.id}" required>
+                <option value="">-- Выберите продавца --</option>
+                <option th:each="emp : ${employees}" th:value="${emp.id}" th:text="${emp.fullName}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="product" class="form-label">Товар *</label>
+            <select class="form-select" id="product" th:field="*{product.id}" required>
+                <option value="">-- Выберите товар --</option>
+                <option th:each="prod : ${products}" th:value="${prod.id}" th:text="${prod.name}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Количество *</label>
+            <input type="number" class="form-control" id="quantity" th:field="*{quantity}" required>
+        </div>
+        <div class="mb-3">
+            <label for="pricePerUnit" class="form-label">Цена за единицу *</label>
+            <input type="number" step="0.01" class="form-control" id="pricePerUnit" th:field="*{pricePerUnit}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/sales}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>

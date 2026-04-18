@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Главная | Торговая организация</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        body.container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInDown 0.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 0 10px 0;
+        }
+
+        .welcome-message {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .welcome-text span {
+            font-weight: 700;
+            color: #667eea;
+            background: #f0f0ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f56565 0%, #ed64a6 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 101, 101, 0.3);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .menu-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .menu-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+
+        .menu-card p {
+            color: #777;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-left: 10px;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            body.container {
+                padding: 20px 15px;
+            }
+
+            .header-card {
+                padding: 25px 20px;
+            }
+
+            .header-card h1 {
+                font-size: 26px;
+            }
+
+            .welcome-message {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .menu-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="container">
+<div class="dashboard-wrapper">
+    <div class="header-card">
+        <h1>🏪 Торговая организация</h1>
+        <div sec:authorize="isAuthenticated()">
+            <div class="welcome-message">
+                <div class="welcome-text">
+                    👋 Привет, <span sec:authentication="name"></span>!
+                </div>
+                <a href="/logout" class="logout-btn">🚪 Выход</a>
+            </div>
+        </div>
+    </div>
+
+    <div sec:authorize="isAuthenticated()">
+        <div class="menu-grid">
+            <a href="/trade-points" class="menu-card">
+                <div class="menu-icon">🏬</div>
+                <h3>Торговые точки</h3>
+                <p>Управление магазинами и филиалами</p>
+            </a>
+
+            <a href="/products" class="menu-card">
+                <div class="menu-icon">📦</div>
+                <h3>Товары</h3>
+                <p>Каталог товаров и остатки на складе</p>
+            </a>
+
+            <a href="/suppliers" class="menu-card">
+                <div class="menu-icon">🚚</div>
+                <h3>Поставщики</h3>
+                <p>Управление поставщиками и закупками</p>
+            </a>
+
+            <a href="/sales" class="menu-card">
+                <div class="menu-icon">💰</div>
+                <h3>Продажи</h3>
+                <p>Оформление и история продаж</p>
+            </a>
+
+            <a href="/reports" class="menu-card">
+                <div class="menu-icon">📊</div>
+                <h3>Отчеты</h3>
+                <p>Аналитика и статистика продаж</p>
+            </a>
+
+            <a href="/raw-query" class="menu-card" sec:authorize="hasRole('ADMIN')">
+                <div class="menu-icon">🔍</div>
+                <h3>Сырые запросы <span class="admin-badge">ADMIN</span></h3>
+                <p>Выполнение прямых SQL-запросов</p>
+            </a>
+
+            <a href="/admin/users" class="menu-card" sec:authorize="hasRole('ADMIN')">
+                <div class="menu-icon">👥</div>
+                <h3>Управление пользователями <span class="admin-badge">ADMIN</span></h3>
+                <p>Добавление и редактирование пользователей</p>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

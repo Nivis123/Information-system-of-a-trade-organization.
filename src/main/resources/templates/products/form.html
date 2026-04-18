@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head"></head>
+<body>
+<div th:fragment="content">
+    <h2>Товар</h2>
+    <form th:action="@{/products/save}" th:object="${product}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div><label>Название</label><input th:field="*{name}"/></div>
+        <div><label>Категория</label><input th:field="*{category}"/></div>
+        <div><label>Ед. измерения</label><input th:field="*{unit}"/></div>
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+</body>
+</html>

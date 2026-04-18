@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title th:text="${point.id == null} ? 'Новая торговая точка' : 'Редактирование точки'"></title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4" th:text="${point.id == null} ? 'Новая торговая точка' : 'Редактирование торговой точки'"></h2>
+    <form th:action="@{/trade-points/save}" th:object="${point}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Название *</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label">Тип *</label>
+            <select class="form-select" id="type" th:field="*{type.id}" required>
+                <option value="">-- Выберите тип --</option>
+                <option th:each="type : ${types}" th:value="${type.id}" th:text="${type.name}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="address" class="form-label">Адрес</label>
+            <input type="text" class="form-control" id="address" th:field="*{address}">
+        </div>
+        <div class="mb-3">
+            <label for="sizeSqm" class="form-label">Площадь (кв.м)</label>
+            <input type="number" step="0.01" class="form-control" id="sizeSqm" th:field="*{sizeSqm}">
+        </div>
+        <div class="mb-3">
+            <label for="rentPayment" class="form-label">Арендная плата</label>
+            <input type="number" step="0.01" class="form-control" id="rentPayment" th:field="*{rentPayment}">
+        </div>
+        <div class="mb-3">
+            <label for="utilitiesPayment" class="form-label">Коммунальные платежи</label>
+            <input type="number" step="0.01" class="form-control" id="utilitiesPayment" th:field="*{utilitiesPayment}">
+        </div>
+        <div class="mb-3">
+            <label for="numCounters" class="form-label">Количество прилавков</label>
+            <input type="number" class="form-control" id="numCounters" th:field="*{numCounters}">
+        </div>
+        <div class="mb-3">
+            <label for="numHalls" class="form-label">Количество залов</label>
+            <input type="number" class="form-control" id="numHalls" th:field="*{numHalls}">
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="hasSections" th:field="*{hasSections}">
+            <label class="form-check-label" for="hasSections">Есть секции</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/trade-points}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>

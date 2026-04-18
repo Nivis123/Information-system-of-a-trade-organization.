@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+
+    <title>Поставщики</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Поставщики</h2>
+    <a th:href="@{/suppliers/add}" class="btn btn-primary mb-3">Добавить</a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Контактное лицо</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="supplier : ${suppliers.content}">
+                <td th:text="${supplier.id}">1</td>
+                <td th:text="${supplier.name}">ООО "Поставка"</td>
+                <td th:text="${supplier.contactPerson}">Иванов Иван</td>
+                <td th:text="${supplier.phone}">+7 (123) 456-78-90</td>
+                <td th:text="${supplier.email}">info@supplier.ru</td>
+                <td>
+                    <a th:href="@{/suppliers/edit/{id}(id=${supplier.id})}" class="btn btn-sm btn-warning">Изменить</a>
+                    <a th:href="@{/suppliers/delete/{id}(id=${supplier.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить?')">Удалить</a>
+                </td>
+            </tr>
+            <tr th:if="${suppliers.content.isEmpty()}">
+                <td colspan="6" class="text-center">Нет поставщиков</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${!suppliers.isEmpty()}">
+        <a th:if="${suppliers.hasPrevious()}"
+           th:href="@{/suppliers(page=${suppliers.number - 1})}"
+           class="btn btn-secondary">Назад</a>
+
+        <span>Страница [[${suppliers.number + 1}]] из [[${suppliers.totalPages}]]</span>
+
+        <a th:if="${suppliers.hasNext()}"
+           th:href="@{/suppliers(page=${suppliers.number + 1})}"
+           class="btn btn-secondary">Вперед</a>
+    </div>
+</div>
+</body>
+</html>

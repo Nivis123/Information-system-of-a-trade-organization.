@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Рентабельность</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Рентабельность торговой точки</h2>
+    <form th:action="@{/reports/profitability}" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label for="pointId" class="form-label">Торговая точка *</label>
+                <select class="form-select" id="pointId" name="pointId" required>
+                    <option value="">-- Выберите точку --</option>
+                    <option th:each="p : ${points}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="startDate" class="form-label">С даты *</label>
+                <input type="date" class="form-control" id="startDate" name="startDate" required>
+            </div>
+            <div class="col-md-3">
+                <label for="endDate" class="form-label">По дату *</label>
+                <input type="date" class="form-control" id="endDate" name="endDate" required>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Рассчитать</button>
+            </div>
+        </div>
+    </form>
+    <hr>
+    <div th:if="${result != null}">
+        <h4>Результат:</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr><th>Торговая точка</th><th>Выручка</th><th>Затраты</th><th>Прибыль</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${result}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+                    <td th:text="${row[2]}"></td>
+                    <td th:text="${row[1] - row[2]}"></td>
+                </tr>
+                <tr th:if="${result.isEmpty()}">
+                    <td colspan="4" class="text-center">Нет данных</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

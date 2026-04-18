@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head"></head>
+<body>
+<div th:fragment="content">
+    <h2>Товары</h2>
+    <a th:href="@{/products/add}" class="btn btn-primary mb-3">Добавить</a>
+    <table class="table">
+        <tr><th>ID</th><th>Название</th><th>Категория</th><th>Ед. изм.</th><th>Действия</th></tr>
+        <tr th:each="p : ${products.content}">
+            <td th:text="${p.id}">1</td>
+            <td th:text="${p.name}">Хлеб</td>
+            <td th:text="${p.category}">Бакалея</td>
+            <td th:text="${p.unit}">шт</td>
+            <td>
+                <a th:href="@{/products/edit/{id}(id=${p.id})}" class="btn btn-warning">Изменить</a>
+                <a th:href="@{/products/delete/{id}(id=${p.id})}" class="btn btn-danger">Удалить</a>
+            </td>
+        </tr>
+    </table>
+    <div>Страница [[${products.number+1}]] из [[${products.totalPages}]]</div>
+</div>
+</body>
+</html>

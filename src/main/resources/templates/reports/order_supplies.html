@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Поставки по заказу</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Поставки по номеру заказа</h2>
+    <form th:action="@{/reports/order-supplies}" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="orderId" class="form-label">ID заказа</label>
+                <input type="number" class="form-control" id="orderId" name="orderId" placeholder="Введите ID заказа">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Показать</button>
+            </div>
+        </div>
+    </form>
+    <hr>
+    <div th:if="${result != null}">
+        <h4>Результат:</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr><th>Товар</th><th>Количество</th><th>Цена</th><th>Дата поставки</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${result}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+                    <td th:text="${row[2]}"></td>
+                    <td th:text="${row[3]}"></td>
+                </tr>
+                <tr th:if="${result.isEmpty()}">
+                    <td colspan="4" class="text-center">Нет данных</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

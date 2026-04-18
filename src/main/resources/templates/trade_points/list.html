@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head}">
+    <title>Торговые точки</title>
+
+</head>
+<body>
+<div th:fragment="content">
+    <h2>Торговые точки</h2>
+    <a th:href="@{/trade-points/add}" class="btn btn-primary mb-3">Добавить</a>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Адрес</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="point : ${points.content}">
+            <td th:text="${point.id}">1</td>
+            <td th:text="${point.name}">Центральный</td>
+            <td th:text="${point.type.name}">Универмаг</td>
+            <td th:text="${point.address}">ул. Ленина, 1</td>
+            <td>
+                <a th:href="@{/trade-points/edit/{id}(id=${point.id})}" class="btn btn-sm btn-warning">Изменить</a>
+                <a th:href="@{/trade-points/delete/{id}(id=${point.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить?')">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${!points.isEmpty()}">
+        <a th:if="${points.hasPrevious()}"
+           th:href="@{/trade-points(page=${points.number - 1})}"
+           class="btn btn-secondary">Назад</a>
+
+        <span>Страница [[${points.number + 1}]] из [[${points.totalPages}]]</span>
+
+        <a th:if="${points.hasNext()}"
+           th:href="@{/trade-points(page=${points.number + 1})}"
+           class="btn btn-secondary">Вперед</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Выполнение SQL</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4">Выполнение произвольного SQL‑запроса</h2>
+    <div class="alert alert-warning">
+        <strong>Внимание!</strong> Этот функционал доступен только администратору. Запрос выполняется в режиме чтения.
+    </div>
+    <form method="post" th:action="@{/raw-query}">
+        <div class="mb-3">
+            <label for="sql" class="form-label">SQL‑запрос (SELECT)</label>
+            <textarea class="form-control font-monospace" id="sql" name="sql" rows="5" th:text="${sql}"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Выполнить</button>
+    </form>
+    <hr>
+    <div th:if="${error}">
+        <div class="alert alert-danger" th:text="${error}"></div>
+    </div>
+    <div th:if="${rows != null}">
+        <h4>Результат:</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+                <thead>
+                <tr>
+                    <th th:each="col : ${columnNames}" th:text="${col}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}">
+                    <td th:each="col : ${columnNames}" th:text="${row.get(col)}">...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Количество строк: <span th:text="${rows.size()}"></span></p>
+    </div>
+    <div th:if="${rows != null and rows.isEmpty()}">
+        <div class="alert alert-info">Запрос не вернул данных.</div>
+    </div>
+</div>
+</body>
+</html>

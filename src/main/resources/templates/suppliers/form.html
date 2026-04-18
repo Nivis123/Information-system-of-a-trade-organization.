@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title th:text="${supplier.id == null} ? 'Новый поставщик' : 'Редактирование поставщика'"></title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="my-4" th:text="${supplier.id == null} ? 'Новый поставщик' : 'Редактирование поставщика'"></h2>
+    <form th:action="@{/suppliers/save}" th:object="${supplier}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Название *</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+        </div>
+        <div class="mb-3">
+            <label for="contactPerson" class="form-label">Контактное лицо</label>
+            <input type="text" class="form-control" id="contactPerson" th:field="*{contactPerson}">
+        </div>
+        <div class="mb-3">
+            <label for="phone" class="form-label">Телефон</label>
+            <input type="text" class="form-control" id="phone" th:field="*{phone}">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" th:field="*{email}">
+        </div>
+        <div class="mb-3">
+            <label for="address" class="form-label">Адрес</label>
+            <input type="text" class="form-control" id="address" th:field="*{address}">
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/suppliers}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>
